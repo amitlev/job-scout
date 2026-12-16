@@ -2,6 +2,9 @@
 
 Ask a few questions at a time, not all at once. Do not search until setup is done.
 
+0. **Language.** Before anything else, ask which language they want to talk in. Ask in
+   English, and in the language they wrote in if it is different. Switch to it at once
+   and write `Conversation language:` at the top of `profile.md`.
 1. **CV.** Ask them to attach it (PDF, Word or text). Copy it to `~/job-scout/cv/`. Read
    it back as a short summary and ask what is wrong, outdated, or should be left off
    (old unrelated jobs often hurt). Ask for a LinkedIn PDF export only if useful.
@@ -12,7 +15,7 @@ Ask a few questions at a time, not all at once. Do not search until setup is don
    acceptable working hours, and whether to include postings that do not say where
    candidates may be located (they get flagged).
 4. **Pay.** Minimum gross, currency, monthly or yearly.
-5. **Writing.** CV language, tone, anything they want every cover letter to mention.
+5. **Writing.** CV and cover letter language (separate from the conversation language;\n   English is the usual default), tone, anything they want every cover letter to mention.
 6. **Delivery.** Recommend Gmail: they connect it themselves in the Claude app under
    connector settings. Any other email connector with a send tool that accepts
    attachments also works. No email at all is fine: files and a summary go to

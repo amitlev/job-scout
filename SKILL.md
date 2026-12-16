@@ -19,6 +19,14 @@ Run scripts from this skill's folder. On Windows use `py` if `python3` is missin
 - "Stop" / "pause": disable the scheduled task first, verify it shows as disabled, then
   confirm in one or two lines. For "until <date>", also schedule the re-enable.
 
+## Language
+Use the conversation language from `profile.md` for chat, questions, email text and run
+summaries, including the "no new positions" and failure notices. In `job.json` translate
+the text fields, pass `labels` for the fixed texts and set `rtl` for right-to-left
+languages (see `scripts/build_email.py`). Keep job titles and company names as posted.
+CVs and cover letters use the CV language instead. The user can switch either at any
+time.
+
 ## Rules that always apply
 1. **Never invent** employers, titles, dates, degrees, skills or service. Only reorder
    and reword what is in the CV or what the user told you. A missing requirement is left

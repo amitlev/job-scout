@@ -5,7 +5,11 @@
 
 job.json keys (plain text): title, company, location, about_company, salary, why_fits,
 gaps, url, contact, arrangement, fully_remote (bool), remote_eligibility
-("home_country" | "work_authorization" | "not_stated" when fully remote).
+("home_country" | "work_authorization" | "not_stated" when fully remote),
+rtl (bool, for Hebrew, Arabic and other right-to-left languages), labels (translations
+of the fixed texts; any key left out stays English: job_match, fully_remote,
+home_country, work_authorization, not_stated, location, arrangement, about_company,
+salary, why_fits, gaps, contact, open_posting).
 
 Prints JSON: subject, htmlBody, attachments (file references for the send tool).
 """
@@ -35,17 +39,24 @@ def main() -> None:
     if not str(job.get("url", "")).startswith(("https://", "http://")):
         sys.exit("url must be a full http(s) link")
 
+    labels = job.get("labels") or {}
+    t = lambda key, default: html.escape(str(labels.get(key) or default))
+
     parts = []
     if job.get("fully_remote"):
         key = job.get("remote_eligibility")
         if key not in ELIGIBILITY:
             sys.exit(f"remote_eligibility must be one of: {', '.join(ELIGIBILITY)}")
         color, text = ELIGIBILITY[key]
-        parts.append('<p style="font-size:28px;font-weight:bold;color:#d00000">Fully remote</p>')
-        parts.append(f'<p style="font-size:16px;font-weight:bold;color:{color}">{text}</p>')
+        parts.append('<p style="font-size:28px;font-weight:bold;color:#d00000">' + t("fully_remote", "Fully remote") + '</p>')
+        parts.append(f'<p style="font-size:16px;font-weight:bold;color:{color}">{t(key, text)}</p>')
     parts.append(f"<h2>{e('title')} at {e('company')}</h2>")
-    parts += [f"<p><b>{label}:</b> {e(key)}</p>" for key, label in ROWS if job.get(key)]
-    parts.append(f'<p><a href="{e("url")}">Open the posting</a><br>{e("url")}</p>')
+    parts += [f"<p><b>{t(key, label)}:</b> {e(key)}</p>" for key, label in ROWS if job.get(key)]
+    parts.append(f'<p><a href="{e("url")}">{t("open_posting", "Open the posting")}</a><br><span dir="ltr">{e("url")}</span></p>')
+
+    body = "\n".join(parts)
+    if job.get("rtl"):
+        body = f'<div dir="rtl" style="text-align:right">\n{body}\n</div>'
 
     attachments = []
     for name in sys.argv[2:]:
@@ -54,8 +65,8 @@ def main() -> None:
         attachments.append({"filename": path.name, "mimeType": "application/pdf",
                             "content": f"sha256:{digest}:{path.as_posix()}"})
 
-    print(json.dumps({"subject": f"Job match: {job['title']} @ {job['company']}",
-                      "htmlBody": "\n".join(parts), "attachments": attachments},
+    print(json.dumps({"subject": f"{labels.get('job_match') or 'Job match'}: {job['title']} @ {job['company']}",
+                      "htmlBody": body, "attachments": attachments},
                      ensure_ascii=False, indent=2))
 
 

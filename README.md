@@ -17,7 +17,7 @@ Install the job-scout skill from https://github.com/amitlev/job-scout by followi
 "Instructions for Claude" section of its README, then set up my job search.
 ```
 
-Claude will ask permission to run a few commands. Have your CV ready.
+Claude will ask which language you want to talk in, and permission to run a few\ncommands. Have your CV ready.
 
 ### Instructions for Claude
 1. The skill folder is `~/.claude/skills/job-scout/` (Windows:
