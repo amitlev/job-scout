@@ -9,13 +9,30 @@ never invents experience and never applies for you.
 - Python 3, and Chrome or Edge
 - Gmail (optional; without it results are saved to a folder)
 
-## Install
+## Install: let Claude do it
+Open the Claude desktop app, go to the Code tab, start a new session and paste:
+
+```text
+Install the job-scout skill from https://github.com/amitlev/job-scout by following the
+"Instructions for Claude" section of its README, then set up my job search.
+```
+
+Claude will ask permission to run a few commands. Have your CV ready.
+
+### Instructions for Claude
+1. The skill folder is `~/.claude/skills/job-scout/` (Windows:
+   `%USERPROFILE%\.claude\skills\job-scout\`). If it already exists and is a git clone of
+   this repo, update it with `git pull --ff-only`. If it exists and is something else, stop
+   and ask.
+2. Otherwise `git clone https://github.com/amitlev/job-scout` into that folder. Without
+   git, download `https://github.com/amitlev/job-scout/archive/refs/heads/main.zip`, ask
+   the user first, and unzip it to that folder.
+3. Read `SKILL.md` from the installed folder and follow it now, starting with
+   `references/setup.md`. Do not wait for `/job-scout` to show up; later sessions have it.
+
+## Install by hand
 1. `git clone https://github.com/amitlev/job-scout ~/.claude/skills/job-scout`
-   (you need access to the repo), or unzip it so that the folder is at `~/.claude/skills/job-scout/`
-   (Windows: `%USERPROFILE%\.claude\skills\job-scout\`).
-2. Open the Claude app, Code tab, start a new session, and type:
-   `/job-scout set up my job search`
-3. Attach your CV when asked and answer the questions.
+2. In a new Code session type `/job-scout set up my job search`.
 
 Runs use your plan's usage limits. Your CV and history stay in `~/job-scout/` on your
 computer; your CV is read by Claude, and the emails go through your own account.
