@@ -50,7 +50,7 @@ def main() -> None:
         color, text = ELIGIBILITY[key]
         parts.append('<p style="font-size:28px;font-weight:bold;color:#d00000">' + t("fully_remote", "Fully remote") + '</p>')
         parts.append(f'<p style="font-size:16px;font-weight:bold;color:{color}">{t(key, text)}</p>')
-    parts.append(f"<h2>{e('title')} at {e('company')}</h2>")
+    parts.append(f"<h2>{e('title')} · {e('company')}</h2>")
     parts += [f"<p><b>{t(key, label)}:</b> {e(key)}</p>" for key, label in ROWS if job.get(key)]
     parts.append(f'<p><a href="{e("url")}">{t("open_posting", "Open the posting")}</a><br><span dir="ltr">{e("url")}</span></p>')
 
